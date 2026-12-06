@@ -1,65 +1,50 @@
-.register_container{
+
+.register-container {
   display: flex;
   flex-direction: column;
-  margin: auto;
-  margin-top: 2%;
+  align-items: center;
+  margin: 40px auto;
+  padding: 30px;
   background-color: darkturquoise;
-  min-width: 350px;
-  width: 30%;
+  border-radius: 12px;
+  width: 350px;
 }
 
-.inputs{
+.register-container h2 {
+  color: white;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.register-container form {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  width: 100%;
 }
 
-.input{
-  display: flex;
-  flex-direction:row;
-  align-items: center;
+.register-container label {
+  font-weight: bold;
+  margin-top: 10px;
 }
 
-.input_field{
-  height:40px;
-  width:200px;
-  margin:.5cm;
-  font-size: medium;
+.register-container input {
+  height: 38px;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
 }
 
-.submit_panel{
-  display: flex;
-  flex-direction:column;
-  margin-top: 5%;
-  margin-bottom: 5%;
-}
-
-.submit{
-  margin-left: 30%;
-  margin-right: 30%;
+.register-container button {
+  margin-top: 25px;
+  height: 45px;
+  font-size: 16px;
   cursor: pointer;
-  font-size: large;
-  color: rgb(97, 64, 128);
-  border-radius: 10px;
-  height:50px;
+  border: none;
+  border-radius: 8px;
+  background-color: white;
 }
 
-.submit:hover {
+.register-container button:hover {
   background-color: wheat;
-}
-
-.header{
-  font: 4em sans-serif;
-  color: white;
-  margin: .5cm;
-}
-
-.img_icon{
-  width:40px;
-  margin:.1cm;
-  background-color:#0C9;
-  color:#FFF;
-  border-radius:50px;
-  text-align:center;
-  box-shadow: 2px 2px 3px #999;  
 }
