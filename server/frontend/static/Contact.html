@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Dealerships</title>
+
+  <link rel="stylesheet" href="/static/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+
+  <style>
+    body {
+      background-color: #f8f9fc;
+      color: #25213a;
+    }
+
+    .navbar {
+      background-color: darkturquoise;
+      min-height: 80px;
+    }
+
+    .navbar .nav-link {
+      color: #102d35;
+      font-weight: 600;
+    }
+
+    .navbar .nav-link.active {
+      color: #fff;
+      background-color: #087e8b;
+      border-radius: 6px;
+    }
+
+    .contact-header {
+      text-align: center;
+      padding: 40px 20px;
+      background-color: #eaf5fb;
+    }
+
+    .contact-header h1 {
+      color: #614080;
+      font-weight: bold;
+    }
+
+    .contact-header p {
+      font-size: 17px;
+    }
+
+    .contact-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 30px;
+      margin: 40px auto;
+      box-shadow: 0 3px 10px rgba(0,0,0,.10);
+    }
+
+    .contact-image {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .contact-details h3 {
+      color: #614080;
+      font-weight: bold;
+      margin-top: 20px;
+      font-size: 20px;
+    }
+
+    .contact-details a {
+      color: #614080;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #eaf5fb;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="/">
+      Dealerships
+    </a>
+
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="/">Home</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/about">About Us</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link active"
+           aria-current="page"
+           href="/contact">
+          Contact Us
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<section class="contact-header">
+  <h1>Contact Us</h1>
+  <p>
+    We are here to help you with your dealership
+    questions and customer service needs.
+  </p>
+</section>
+
+<main class="container">
+  <div class="contact-card">
+    <div class="row align-items-center">
+
+      <div class="col-md-6 text-center">
+        <img src="/static/contactus.png"
+             class="contact-image"
+             alt="Dealership customer support">
+      </div>
+
+      <div class="col-md-6 contact-details">
+
+        <h3>Customer Support</h3>
+        <p>
+          Email:
+          <a href="mailto:support@dealership-demo.com">
+            support@dealership-demo.com
+          </a>
+        </p>
+        <p>Phone: +1 (800) 555-0100</p>
+
+        <h3>Sales Department</h3>
+        <p>
+          Email:
+          <a href="mailto:sales@dealership-demo.com">
+            sales@dealership-demo.com
+          </a>
+        </p>
+        <p>Phone: +1 (800) 555-0101</p>
+
+        <h3>Head Office</h3>
+        <p>
+          123 Automotive Avenue<br>
+          Dallas, TX 75201, USA
+        </p>
+
+        <h3>Business Hours</h3>
+        <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+        <p>Saturday: 9:00 AM - 4:00 PM</p>
+        <p>Sunday: Closed</p>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Dealerships | IBM Full Stack Developer Capstone</p>
+  <small>Demonstration contact information for an educational project.</small>
+</footer>
+
+</body>
+</html>
