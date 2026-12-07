@@ -81,13 +81,15 @@ const PostReview = () => {
       const retobj = await res.json();
 
       if (retobj.status === 200) {
-        const carmodelsarr = Object.entries(retobj.CarModels).flatMap(
-          ([make, models]) =>
-            models.map(model => ({
-              CarMake: make,
-              CarModel: model
-            }))
-        );
+        const carmodelsarr = Array.isArray(retobj.CarModels)
+          ? retobj.CarModels
+          : Object.entries(retobj.CarModels).flatMap(
+              ([make, models]) =>
+                models.map(model => ({
+                  CarMake: make,
+                  CarModel: model
+                }))
+            );
 
         setCarmodels(carmodelsarr);
       }

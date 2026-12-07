@@ -137,18 +137,22 @@ def get_cars(request):
             "CarModels": []
         }, status=500)
 
-    car_models = {}
+    car_models = []
+    seen = set()
 
     for car in cars:
         make = car.get("make")
         model = car.get("model")
 
         if make and model:
-            if make not in car_models:
-                car_models[make] = []
+            key = (make, model)
 
-            if model not in car_models[make]:
-                car_models[make].append(model)
+            if key not in seen:
+                seen.add(key)
+                car_models.append({
+                    "CarModel": model,
+                    "CarMake": make
+                })
 
     return JsonResponse({
         "status": 200,
