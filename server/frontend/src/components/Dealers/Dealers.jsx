@@ -11,9 +11,9 @@ const Dealers = () => {
 
   // let root_url = window.location.origin
   let dealer_url ="/djangoapp/get_dealers";
-  
+
   let dealer_url_by_state = "/djangoapp/get_dealers/";
- 
+
   const filterDealers = async (state) => {
     dealer_url_by_state = dealer_url_by_state+state;
     const res = await fetch(dealer_url_by_state, {
@@ -26,25 +26,28 @@ const Dealers = () => {
     }
   }
 
-  const get_dealers = async ()=>{
-    const res = await fetch(dealer_url, {
-      method: "GET"
-    });
-    const retobj = await res.json();
-    if(retobj.status === 200) {
-      let all_dealers = Array.from(retobj.dealers)
-      let states = [];
-      all_dealers.forEach((dealer)=>{
-        states.push(dealer.state)
+    useEffect(() => {
+    const get_dealers = async () => {
+      const res = await fetch(dealer_url, {
+        method: "GET"
       });
+      const retobj = await res.json();
 
-      setStates(Array.from(new Set(states)))
-      setDealersList(all_dealers)
-    }
-  }
-  useEffect(() => {
+      if (retobj.status === 200) {
+        let all_dealers = Array.from(retobj.dealers);
+        let states = [];
+
+        all_dealers.forEach((dealer) => {
+          states.push(dealer.state);
+        });
+
+        setStates(Array.from(new Set(states)));
+        setDealersList(all_dealers);
+      }
+    };
+
     get_dealers();
-  },[]);  
+  }, [dealer_url]);
 
 
 let isLoggedIn = sessionStorage.getItem("username") != null ? true : false;
@@ -66,7 +69,7 @@ return(
       {states.map(state => (
           <option value={state}>{state}</option>
       ))}
-      </select>        
+      </select>
 
       </th>
       {isLoggedIn ? (

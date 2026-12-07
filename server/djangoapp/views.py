@@ -4,7 +4,7 @@
 # from django.http import HttpResponseRedirect, HttpResponse
 # from django.contrib.auth.models import User
 # from django.shortcuts import get_object_or_404, render, redirect
-# from django.contrib.auth import logout
+from django.contrib.auth import logout
 # from django.contrib import messages
 # from datetime import datetime
 
@@ -38,9 +38,10 @@ def login_user(request):
         data = {"userName": username, "status": "Authenticated"}
     return JsonResponse(data)
 
-# Create a `logout_request` view to handle sign out request
-# def logout_request(request):
-# ...
+@csrf_exempt
+def logout_request(request):
+    logout(request)
+    return JsonResponse({"status": "Logged out"})
 
 # Create a `registration` view to handle sign up request
 # @csrf_exempt
@@ -63,3 +64,116 @@ def login_user(request):
 # Create a `add_review` view to submit a review
 # def add_review(request):
 # ...
+
+
+from .restapis import get_request, post_review
+
+
+def get_dealerships(request, state=None):
+    if state and state.lower() != "all":
+        result = get_request(f"fetchDealers/{state}")
+    else:
+        result = get_request("fetchDealers")
+
+    if result is None:
+        return JsonResponse({
+            "status": 500,
+            "dealers": [],
+            "error": "Unable to retrieve dealers"
+        }, status=500)
+
+    return JsonResponse({
+        "status": 200,
+        "dealers": result
+    })
+def get_cars(request):
+    cars = get_request("fetchCars")
+
+    if cars is None:
+        return JsonResponse({
+            "status": 500,
+            "CarModels": []
+        }, status=500)
+
+    car_models = {}
+
+    for car in cars:
+        make = car.get("make")
+        model = car.get("model")
+
+        if make and model:
+            if make not in car_models:
+                car_models[make] = []
+
+            if model not in car_models[make]:
+                car_models[make].append(model)
+
+    return JsonResponse({
+        "status": 200,
+        "CarModels": car_models
+    })
+def get_dealer_details(request, dealer_id):
+    dealer = get_request(f"fetchDealer/{dealer_id}")
+
+    if dealer is None:
+        return JsonResponse({
+            "status": 500,
+            "error": "Unable to retrieve dealer"
+        }, status=500)
+
+    return JsonResponse({
+        "status": 200,
+        "dealer": dealer
+    })
+
+
+def get_dealer_reviews(request, dealer_id):
+    reviews = get_request(f"fetchReviews/dealer/{dealer_id}")
+
+    if reviews is None:
+        return JsonResponse({
+            "status": 500,
+            "reviews": []
+        }, status=500)
+
+    return JsonResponse({
+        "status": 200,
+        "reviews": reviews
+    })
+
+@csrf_exempt
+def add_review(request):
+    if request.method != "POST":
+        return JsonResponse({
+            "status": 405,
+            "message": "Method not allowed"
+        }, status=405)
+
+    try:
+        data = json.loads(request.body.decode("utf-8"))
+
+        result = post_review(data)
+
+        if result is None:
+            return JsonResponse({
+                "status": 500,
+                "message": "Unable to submit review"
+            }, status=500)
+
+        return JsonResponse({
+            "status": 200,
+            "response": result
+        })
+
+    except json.JSONDecodeError:
+        return JsonResponse({
+            "status": 400,
+            "message": "Invalid JSON data"
+        }, status=400)
+
+    except Exception as error:
+        logger.exception("Error submitting review")
+        return JsonResponse({
+            "status": 500,
+            "message": str(error)
+        }, status=500)

@@ -62,32 +62,40 @@ const PostReview = () => {
   }
 
   }
-  const get_dealer = async ()=>{
-    const res = await fetch(dealer_url, {
-      method: "GET"
-    });
-    const retobj = await res.json();
-    
-    if(retobj.status === 200) {
-      let dealerobjs = Array.from(retobj.dealer)
-      if(dealerobjs.length > 0)
-        setDealer(dealerobjs[0])
-    }
-  }
+    useEffect(() => {
+    const get_dealer = async () => {
+      const res = await fetch(dealer_url, {
+        method: "GET"
+      });
+      const retobj = await res.json();
 
-  const get_cars = async ()=>{
-    const res = await fetch(carmodels_url, {
-      method: "GET"
-    });
-    const retobj = await res.json();
-    
-    let carmodelsarr = Array.from(retobj.CarModels)
-    setCarmodels(carmodelsarr)
-  }
-  useEffect(() => {
+      if (retobj.status === 200) {
+        setDealer(retobj.dealer);
+      }
+    };
+
+    const get_cars = async () => {
+      const res = await fetch(carmodels_url, {
+        method: "GET"
+      });
+      const retobj = await res.json();
+
+      if (retobj.status === 200) {
+        const carmodelsarr = Object.entries(retobj.CarModels).flatMap(
+          ([make, models]) =>
+            models.map(model => ({
+              CarMake: make,
+              CarModel: model
+            }))
+        );
+
+        setCarmodels(carmodelsarr);
+      }
+    };
+
     get_dealer();
     get_cars();
-  },[]);
+  }, [dealer_url, carmodels_url]);
 
 
   return (

@@ -127,3 +127,16 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+node_modules/
+# Django production static files
+server/staticfiles/
+
+# Backup files
+*.bak
+*.backup
+*.before-fix
+
+# Python virtual environments
+server/venv/
+server/.venv/
