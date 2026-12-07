@@ -80,7 +80,10 @@ def login_user(request):
 @csrf_exempt
 def logout_request(request):
     logout(request)
-    return JsonResponse({"status": "Logged out"})
+    return JsonResponse({
+        "userName": "",
+        "status": "Logged out"
+    })
 
 # Create a `registration` view to handle sign up request
 # @csrf_exempt
