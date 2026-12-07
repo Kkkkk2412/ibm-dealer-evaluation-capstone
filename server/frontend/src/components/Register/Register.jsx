@@ -18,9 +18,32 @@ const Register = () => {
     });
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    alert("Registration form submitted successfully!");
+
+    try {
+      const response = await fetch(
+        window.location.origin + "/djangoapp/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(formData)
+        }
+      );
+
+      const result = await response.json();
+
+      if (response.ok) {
+        alert("Registration successful! Please log in.");
+        window.location.href = "/login";
+      } else {
+        alert(result.error || "Registration failed.");
+      }
+    } catch (error) {
+      alert("Cannot connect to server.");
+    }
   };
 
   return (
@@ -29,54 +52,24 @@ const Register = () => {
 
       <form onSubmit={handleSubmit}>
         <label>Username</label>
-        <input
-          type="text"
-          name="username"
-          placeholder="Enter username"
-          value={formData.username}
-          onChange={handleChange}
-          required
-        />
+        <input type="text" name="username" value={formData.username}
+          onChange={handleChange} required />
 
         <label>First Name</label>
-        <input
-          type="text"
-          name="firstName"
-          placeholder="Enter first name"
-          value={formData.firstName}
-          onChange={handleChange}
-          required
-        />
+        <input type="text" name="firstName" value={formData.firstName}
+          onChange={handleChange} required />
 
         <label>Last Name</label>
-        <input
-          type="text"
-          name="lastName"
-          placeholder="Enter last name"
-          value={formData.lastName}
-          onChange={handleChange}
-          required
-        />
+        <input type="text" name="lastName" value={formData.lastName}
+          onChange={handleChange} required />
 
         <label>Email</label>
-        <input
-          type="email"
-          name="email"
-          placeholder="Enter email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
+        <input type="email" name="email" value={formData.email}
+          onChange={handleChange} required />
 
         <label>Password</label>
-        <input
-          type="password"
-          name="password"
-          placeholder="Enter password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-        />
+        <input type="password" name="password" value={formData.password}
+          onChange={handleChange} required />
 
         <button type="submit">Register</button>
       </form>

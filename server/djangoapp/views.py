@@ -5,6 +5,7 @@
 # from django.contrib.auth.models import User
 # from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib.auth import logout
+from django.contrib.auth.models import User
 # from django.contrib import messages
 # from datetime import datetime
 
@@ -21,6 +22,44 @@ logger = logging.getLogger(__name__)
 
 
 # Create your views here.
+@csrf_exempt
+def register_user(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "POST method required"}, status=405)
+
+    try:
+        data = json.loads(request.body)
+
+        username = data.get("username", "").strip()
+        first_name = data.get("firstName", "").strip()
+        last_name = data.get("lastName", "").strip()
+        email = data.get("email", "").strip()
+        password = data.get("password", "")
+
+        if not all([username, first_name, last_name, email, password]):
+            return JsonResponse({"error": "All fields are required"}, status=400)
+
+        if User.objects.filter(username=username).exists():
+            return JsonResponse({"error": "Username already exists"}, status=400)
+
+        if User.objects.filter(email=email).exists():
+            return JsonResponse({"error": "Email already exists"}, status=400)
+
+        user = User.objects.create_user(
+            username=username,
+            first_name=first_name,
+            last_name=last_name,
+            email=email,
+            password=password
+        )
+
+        return JsonResponse({
+            "message": "Registration successful",
+            "user": user.username
+        }, status=201)
+
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "Invalid JSON"}, status=400)
 
 # Create a `login_request` view to handle sign in request
 @csrf_exempt

@@ -9,6 +9,7 @@ app_name = "djangoapp"
 urlpatterns = [
     path("logout", views.logout_request, name="logout"),
     path("login", views.login_user, name="login"),
+    path("register", views.register_user, name="register"),
     path("get_dealers", views.get_dealerships, name="get_dealers"),
     path("get_cars", views.get_cars, name="get_cars"),
     path("add_review", views.add_review, name="add_review"),
