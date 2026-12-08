@@ -6,7 +6,7 @@ const path = require('path');
 const cors = require('cors');
 
 const app = express();
-const port = 3030;
+const port = process.env.PORT || 3030;
 
 app.use(cors());
 app.use(express.json());
@@ -152,7 +152,10 @@ app.post('/insert_review', async (req, res) => {
 // Initialize database without deleting existing records
 async function startServer() {
     try {
-        await mongoose.connect('mongodb://127.0.0.1:27017/dealershipsDB');
+        await mongoose.connect(
+            process.env.MONGODB_URI ||
+            'mongodb://127.0.0.1:27017/dealershipsDB'
+        );
 
         console.log('Connected to MongoDB');
 

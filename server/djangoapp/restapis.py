@@ -8,7 +8,7 @@ load_dotenv()
 
 backend_url = os.getenv(
     "backend_url", default="http://localhost:3030"
-)
+).rstrip("/") + "/"
 
 sentiment_analyzer_url = os.getenv(
     "sentiment_analyzer_url", default="http://localhost:5000/"
@@ -18,7 +18,7 @@ sentiment_analyzer_url = os.getenv(
 def get_request(endpoint, **kwargs):
     try:
         response = requests.get(
-            backend_url + endpoint,
+            backend_url + endpoint.lstrip("/"),
             params=kwargs,
             timeout=10
         )
